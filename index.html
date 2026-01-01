@@ -27,7 +27,7 @@
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             max-width: 600px;
-            width: 100%;
+            width: 100%;;
         }
         
         h1 {
@@ -106,6 +106,42 @@
             font-size: 0.9em;
             margin-top: 20px;
         }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .success-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+        
+        .success-message h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+        
+        .success-message p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 25px;
+        }
+        
+        .success-message button {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        
+        #resolutionForm.hidden {
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -113,7 +149,7 @@
         <h1>🎊 2026 Resolutions</h1>
         <p class="subtitle">Share your resolution anonymously!</p>
         
-        <form name="resolutions" method="POST" data-netlify="true" action="/success.html">
+        <form name="resolutions" method="POST" data-netlify="true" id="resolutionForm">
             <input type="hidden" name="year" value="2026">
             
             <div class="form-group">
@@ -138,6 +174,36 @@
             
             <p class="note">Your submission is anonymous and will be shared in our collective resolution list.</p>
         </form>
+        
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">✅</div>
+            <h2>Thank You!</h2>
+            <p>Your 2026 resolution has been submitted successfully.<br>
+            Here's to making this year amazing! 🎉</p>
+            <button onclick="location.reload()">Submit Another Resolution</button>
+        </div>
     </div>
+    
+    <script>
+        const form = document.getElementById('resolutionForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            
+            fetch('/', {
+                method: 'POST',
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(formData).toString()
+            })
+            .then(() => {
+                form.classList.add('hidden');
+                successMessage.classList.add('show');
+            })
+            .catch((error) => alert('Error submitting form. Please try again.'));
+        });
+    </script>
 </body>
 </html>
